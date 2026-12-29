@@ -25,3 +25,5 @@ Report expansion: includes score-band explanations and original 50/30/20 domain 
 Shared maintenance: both clients now import report generation and guidance adaptation from ../etytomic-shared/mentorship.js. Keep all three sibling directories in the build checkout. Run node scripts/check-etytomic.mjs from their parent; the parity check compares both clients across all 64 scoring fixtures. Product changes must be applied and checked together; website publishing and signed iPhone installation remain separate release steps. See ../etytomic-shared/README.md and parent AGENTS.md.
 
 Release packaging: canonical report code now ships at packages/etytomic-shared/mentorship.js inside this repository. The sibling etytomic-shared/mentorship.js facade re-exports it to the app. The website builds independently from its GitHub checkout; there is still only one report implementation.
+
+Placement refinement: mentorship is integrated inside the Premium Growth Path card rather than appended as a separate page section. Results expose mentorship as a compact action near the heading. Existing account settings access remains. No report scope, consent, or subscription rules changed.
