@@ -1,7 +1,10 @@
+import {beatitudeScriptures, SCRIPTURE_TRANSLATION} from '../packages/etytomic-shared/scripture.js';
+
 export const beatitudeGuidanceProfiles = {
   "Poor in spirit": {
     scriptureReference: "Matthew 5:3",
-    scripture: "Blessed are the poor in spirit, for theirs is the kingdom of heaven.",
+    scripture: beatitudeScriptures["Poor in spirit"].text,
+    scriptureTranslation: SCRIPTURE_TRANSLATION,
     meaning:
       "This begins with dependence. It is the posture of admitting need instead of trying to force strength or prove control.",
     whyThisTheme:
@@ -16,7 +19,8 @@ export const beatitudeGuidanceProfiles = {
   },
   "Those who mourn": {
     scriptureReference: "Matthew 5:4",
-    scripture: "Blessed are those who mourn, for they shall be comforted.",
+    scripture: beatitudeScriptures["Those who mourn"].text,
+    scriptureTranslation: SCRIPTURE_TRANSLATION,
     meaning:
       "This is honest sorrow over what is broken, hidden, or misaligned. It makes room for comfort because it stops pretending.",
     whyThisTheme:
@@ -31,7 +35,8 @@ export const beatitudeGuidanceProfiles = {
   },
   Meekness: {
     scriptureReference: "Matthew 5:5",
-    scripture: "Blessed are the meek, for they shall inherit the earth.",
+    scripture: beatitudeScriptures["Meekness"].text,
+    scriptureTranslation: SCRIPTURE_TRANSLATION,
     meaning:
       "Meekness is strength under God. It is not passivity. It is choosing surrender over control, reaction, or self-protection.",
     whyThisTheme:
@@ -46,7 +51,8 @@ export const beatitudeGuidanceProfiles = {
   },
   "Hunger and thirst for righteousness": {
     scriptureReference: "Matthew 5:6",
-    scripture: "Blessed are those who hunger and thirst for righteousness, for they shall be filled.",
+    scripture: beatitudeScriptures["Hunger and thirst for righteousness"].text,
+    scriptureTranslation: SCRIPTURE_TRANSLATION,
     meaning:
       "This is desire pointed toward what is right. It moves beyond wanting relief and begins wanting alignment with God.",
     whyThisTheme:
@@ -61,7 +67,8 @@ export const beatitudeGuidanceProfiles = {
   },
   Merciful: {
     scriptureReference: "Matthew 5:7",
-    scripture: "Blessed are the merciful, for they shall receive mercy.",
+    scripture: beatitudeScriptures["Merciful"].text,
+    scriptureTranslation: SCRIPTURE_TRANSLATION,
     meaning:
       "Mercy keeps truth from becoming harsh and keeps compassion from becoming avoidance. It is love moving with clarity.",
     whyThisTheme:
@@ -76,7 +83,8 @@ export const beatitudeGuidanceProfiles = {
   },
   "Pure in heart": {
     scriptureReference: "Matthew 5:8",
-    scripture: "Blessed are the pure in heart, for they shall see God.",
+    scripture: beatitudeScriptures["Pure in heart"].text,
+    scriptureTranslation: SCRIPTURE_TRANSLATION,
     meaning:
       "Purity of heart is undivided attention. It asks what is shaping thought, desire, identity, and motive beneath the surface.",
     whyThisTheme:
@@ -91,7 +99,8 @@ export const beatitudeGuidanceProfiles = {
   },
   Peacemakers: {
     scriptureReference: "Matthew 5:9",
-    scripture: "Blessed are the peacemakers, for they shall be called sons of God.",
+    scripture: beatitudeScriptures["Peacemakers"].text,
+    scriptureTranslation: SCRIPTURE_TRANSLATION,
     meaning:
       "Peacemaking is not avoiding tension. It is moving toward wholeness with truth, humility, and courage.",
     whyThisTheme:
@@ -107,7 +116,8 @@ export const beatitudeGuidanceProfiles = {
   "Perseverance under resistance": {
     scriptureReference: "Matthew 5:10-12",
     scripture:
-      "Blessed are those who are persecuted for righteousness' sake, for theirs is the kingdom of heaven.",
+      beatitudeScriptures["Perseverance under resistance"].text,
+    scriptureTranslation: SCRIPTURE_TRANSLATION,
     meaning:
       "This theme names endurance when doing what is right costs something. It teaches faithful continuation under pressure.",
     whyThisTheme:
