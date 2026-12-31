@@ -769,3 +769,17 @@ details.glass-panel[open] .soft-panel {
 .welcome-login-hero img[src*="logo-stacked"] {
   display: none !important;
 }
+
+/* Match the iPhone app's clearer separation without changing the brand. */
+body { background:#edf1f6!important; }
+.glass-panel { background:#fff!important; border-color:#d6e0ea!important; backdrop-filter:none!important; box-shadow:0 4px 18px #1b354b08!important; }
+.soft-panel { background:#edf2f7!important; border-color:#c7d3df!important; backdrop-filter:none!important; }
+.app-header { background:#f9fbfd!important; border-bottom-color:#c7d3df!important; backdrop-filter:none!important; }
+
+/* Premium shares the blue-and-white product palette. */
+.premium-lock,.premium-preview,.premium-locked { background:#f3f6fa!important; border-color:#d6e0ea!important; }
+.mentor-tool-label,.premium-growth-symbol { color:#3f5f8c!important; }
+
+/* Cleaner cards and calmer labels match the mobile hierarchy. */
+.glass-panel,.soft-panel { backdrop-filter:none!important; }
+.premium-lock,.premium-preview,.premium-locked { box-shadow:none!important; }
