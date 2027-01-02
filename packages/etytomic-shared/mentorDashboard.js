@@ -1,3 +1,4 @@
+import {createGrowthPlanPanel, createDemoGrowthPlans} from './growthPlans.js';
 import { mentorQuestions } from './mentorQuestions.js';
 export { mentorQuestions };
 export function verifiedAnswerSnapshot(answers, row) {
@@ -170,7 +171,8 @@ export function createDemoDashboard() {
       score_snapshot: snapshot(7.2),
       answers: null
     }],
-    feedback: []
+    feedback: [],
+    growthPlans: createDemoGrowthPlans()
   };
   return {
     data,
@@ -187,11 +189,13 @@ export function createDemoDashboard() {
 }
 export function createMentorDashboard(React) {
   const e = React.createElement;
+  const GrowthPlanPanel = createGrowthPlanPanel(React);
   return function MentorDashboard({
     client,
     user,
     premium,
     enabled = false,
+    growthPlansEnabled = false,
     rows = [],
     deviceAnswers,
     deviceResultId,
@@ -338,6 +342,11 @@ export function createMentorDashboard(React) {
         return next;
       });
     }
+    function growthPlan(connection) {
+      if (!demo && !growthPlansEnabled) return null;
+      return e(GrowthPlanPanel, {key:connection.id, client, enabled:growthPlansEnabled, connection, userId:ownId, premium, demo,
+        demoStore:data?.growthPlans, onDemoChange:next=>editDemo(d=>{d.growthPlans=next;})});
+    }
     function summary(s) {
       return e('div', {
         className: 'md-scores'
@@ -355,7 +364,7 @@ export function createMentorDashboard(React) {
     }, 'Clarity • Alignment • Growth'), e('h2', null, 'Your mentorship workspace'), e('p', null, 'Shared results, reflection and next steps, rooted in Christ.')), e('details',{className:'md-overview'},e('summary',null,'What you can do together'),e('div',{className:'md-value-grid'},
  e('article',null,e('span',{className:'md-value-number','aria-hidden':true},'01'),e('h3',null,'See the journey'),e('p',null,'Compare selected assessments over time, including alignment, resistance and category patterns.')),
  e('article',null,e('span',{className:'md-value-number','aria-hidden':true},'02'),e('h3',null,'Understand the context'),e('p',null,'Use Scripture-based guidance and, with separate permission, the responses behind a selected assessment.')),
- e('article',null,e('span',{className:'md-value-number','aria-hidden':true},'03'),e('h3',null,'Keep the conversation'),e('p',null,'Return to shared encouragement and agreed next steps. Mentors can support several people from one workspace.'))
+ e('article',null,e('span',{className:'md-value-number','aria-hidden':true},'03'),e('h3',null,'Agree on a next step'),e('p',null,'Choose a shared growth plan and follow up together. Return to shared encouragement and agreed next steps. Mentors can support several people from one workspace.'))
  )), (!enabled || demo) && e('p', {
       className: 'md-status',
       role: 'status'
@@ -410,8 +419,11 @@ export function createMentorDashboard(React) {
       if (demo) editDemo(d => {
         d.connections.find(c => c.id === current.id).status = 'revoked';
         d.shares = d.shares.filter(x => x.connection_id !== current.id);
+        const planIds=new Set(d.growthPlans.plans.filter(p=>p.connection_id===current.id).map(p=>p.id));
+        d.growthPlans.plans=d.growthPlans.plans.filter(p=>!planIds.has(p.id));
+        d.growthPlans.updates=d.growthPlans.updates.filter(u=>!planIds.has(u.plan_id));
       });else await api.revoke(current.id);
-    })), e('p', null, 'Only deliberately shared assessments appear here. A numerical change is a conversation prompt, not proof of improvement or a diagnosis.'), selected ? e(React.Fragment, null, e('label', null, 'Shared assessment', e('select', {
+    })), e('p', null, 'Only deliberately shared assessments appear here. A numerical change is a conversation prompt, not proof of improvement or a diagnosis.'), growthPlan(current), selected ? e(React.Fragment, null, e('label', null, 'Shared assessment', e('select', {
       value: selected.id,
       onChange: event => {
         setShareIndex(currentShares.findIndex(s => s.id === event.target.value));
@@ -491,8 +503,11 @@ export function createMentorDashboard(React) {
       if (demo) editDemo(d => {
         d.connections.find(x => x.id === c.id).status = 'revoked';
         d.shares = d.shares.filter(s => s.connection_id !== c.id);
+        const planIds=new Set(d.growthPlans.plans.filter(p=>p.connection_id===c.id).map(p=>p.id));
+        d.growthPlans.plans=d.growthPlans.plans.filter(p=>!planIds.has(p.id));
+        d.growthPlans.updates=d.growthPlans.updates.filter(u=>!planIds.has(u.plan_id));
       });else await api.revoke(c.id);
-    })), c.status === 'accepted' && e('div', null, button('Choose assessment to share', () => {
+    })), c.status === 'accepted' && e('div', null, growthPlan(c), button('Choose assessment to share', () => {
       choose(c.id);
       setResultId('');
     }), ...shares.filter(s => s.connection_id === c.id).map(s => e('div', {
