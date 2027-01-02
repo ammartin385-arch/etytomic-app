@@ -1,0 +1,2 @@
+-- Superseded by ../migrations/20270101183220_shared_mentorship_growth_plans.sql.
+-- The formal migration is the canonical backend source for staging and production.

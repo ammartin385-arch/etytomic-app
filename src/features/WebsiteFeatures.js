@@ -37,7 +37,7 @@ export function createWebsiteFeatures(React, guidanceProvider) {
       className: 'mentor-plan-tool'
     }, e('span', {
       className: 'mentor-tool-label'
-    }, 'MENTORSHIP · INCLUDED IN PREMIUM'), e('h3', null, 'Grow with someone you trust.'), e('p', null, 'Share selected assessments over time, see patterns together and keep encouragement and next steps in one place.'), e('button', {
+    }, 'MENTORSHIP · INCLUDED IN PREMIUM'), e('h3', null, 'Grow with someone you trust.'), e('p', null, 'Share selected assessments, agree on a growth plan and follow through together with reflections and encouragement.'), e('button', {
       type: 'button',
       className: 'mentor-inline-button',
       onClick: onOpen
@@ -90,7 +90,8 @@ export function createWebsiteFeatures(React, guidanceProvider) {
       deviceResultId,
       onAuth,
       report: mentorReport,
-      enabled: import.meta.env.VITE_MENTOR_DASHBOARD_ENABLED === 'true'
+      enabled: import.meta.env.VITE_MENTOR_DASHBOARD_ENABLED === 'true',
+      growthPlansEnabled: import.meta.env.VITE_MENTOR_GROWTH_PLANS_ENABLED === 'true'
     }), e('details', {
       className: 'glass-panel rounded-md p-6 sm:p-8 mentor-email-option'
     }, e('summary',null,'Send a one-time email report'), e('p', null, 'Choose an assessment and a mentor’s email. Review exactly what you share before opening your email draft.'), !premium && e('p', {
@@ -134,7 +135,7 @@ export function createWebsiteFeatures(React, guidanceProvider) {
       role: 'status'
     }, notice), e('p', {
       className: 'web-feature-fine'
-    }, 'The selected report includes scores, available category breakdowns, interpretation, and growth guidance. Individual answers, journals, and account details stay private. Nothing sends automatically. Email copies can be retained or forwarded and cannot be revoked. Future assessments are not shared automatically. Email snapshots and linked dashboard sharing are separate choices. The sample dashboard uses fictional data until the secure connection service is enabled.')));
+    }, 'The selected report includes scores, available category breakdowns, interpretation, and growth guidance. Individual answers, journals, and account details stay private. Nothing sends automatically. Email copies can be retained or forwarded and cannot be revoked. Future assessments are not shared automatically. Email snapshots and linked dashboard sharing are separate choices. The sample dashboard always uses fictional data. Saved plans require an accepted connection and agreement from both people.')));
   }
   return {
     SaveInvitation,
